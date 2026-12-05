@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+*.backup
+*.claude_backup
+check_benchmark_claude_backup.py
+
+requirements.backup.txt
+requirements.filtered.txt

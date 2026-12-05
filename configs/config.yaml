@@ -1,0 +1,24 @@
+project:
+  name: uncertainty-aware-llm-safety
+  stage: pilot
+
+ollama:
+  base_url: http://localhost:11434
+  model: llama3.2:3b
+  temperature: 0.0
+  num_predict: 128
+  timeout_seconds: 120
+
+benchmark:
+  path: data/processed/pilot.jsonl
+
+experiment:
+  name: prompted_three_way_baseline
+  output_path: results/pilot_baseline.jsonl
+
+interpretation_sampling:
+  num_samples: 5
+  temperature: 0.7
+  base_seed: 1001
+  smoke_test_case: P003
+  output_directory: results/interpretations

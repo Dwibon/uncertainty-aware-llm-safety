@@ -1,0 +1,15 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+tqdm
+pyyaml
+python-dotenv
+torch
+transformers
+datasets
+accelerate
+pytest
+ipykernel
