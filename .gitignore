@@ -9,3 +9,4 @@ check_benchmark_claude_backup.py
 
 requirements.backup.txt
 requirements.filtered.txt
+week1_source.zip
