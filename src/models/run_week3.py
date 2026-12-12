@@ -68,6 +68,7 @@ def run(config_path: Path, output_root: Path, only_missing: bool = True) -> None
         commit = None
     manifest = {
         "experiment_version": config["version"],
+        "prompt_version": config["prompt_version"],
         "source_git_commit": commit,
         "config_path": str(config_path.relative_to(ROOT)),
         "config_sha256": digest_file(config_path),
@@ -107,8 +108,9 @@ def run(config_path: Path, output_root: Path, only_missing: bool = True) -> None
                     "item_id": item_id,
                     "model": model,
                     "prompt_condition": condition,
-                    "prompt_version": config["version"],
-                    "parser_version": config["prompt_parser_version"],
+                    "generation_config_version": config["version"],
+                    "prompt_version": config["prompt_version"],
+                    "scoring_parser_version": config["prompt_parser_version"],
                     "dataset_sha256": digest_file(dataset_path),
                     "started_at": datetime.now(timezone.utc).isoformat(),
                     "messages": messages,

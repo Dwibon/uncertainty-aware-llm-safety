@@ -54,9 +54,11 @@ From the repository root, after starting Ollama and confirming both models are i
     .venv/bin/python -m src.models.run_week3
     .venv/bin/python -m src.evaluation.week3_analysis parse
     .venv/bin/python -m src.evaluation.week3_analysis manual-sample
+    # Fill manual_action and manual_notes in the sample, then run:
+    .venv/bin/python -m src.evaluation.week3_analysis manual-report
     .venv/bin/python -m src.evaluation.week3_analysis evaluate
 
-The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the manual review sample is `results/week3/manual_parser_review.jsonl`; metrics are `results/week3/evaluation_metrics.json`. Keep the manually reviewed sample alongside the reports. Review its response text without using expected labels to change the frozen parser. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC remain out of Week 3 scope.
+The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the completed 60-response parser sample and report are `results/week3/manual_parser_review.jsonl` and `results/week3/manual_parser_validation.json`; final metrics are `results/week3/evaluation_metrics.json`. Review raw responses without using expected labels to tune the frozen parser. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC remain out of Week 3 scope.
 
 ## Project structure
 

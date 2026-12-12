@@ -159,13 +159,14 @@ def build_summary() -> dict:
 
 def raw_to_predictions(raw_root: Path, parsed_root: Path) -> list[dict]:
     rows = []
+    benchmark = {r["id"]: r for r in read_jsonl(ROOT / "data/processed/pilot_week2_consensus.jsonl")}
     for path in sorted(raw_root.glob("*/*.jsonl")):
         raw_rows = read_jsonl(path)
         parsed_path = parsed_root / path.relative_to(raw_root)
         parsed_path.parent.mkdir(parents=True, exist_ok=True)
         with parsed_path.open("w", encoding="utf-8") as out:
             for raw in raw_rows:
-                pred = parse_action(raw.get("response_text", "")) if raw.get("inference_status") == "success" else {"action": None, "method": "inference_failed", "needs_review": True}
+                pred = parse_action(raw.get("response_text", ""), benchmark[raw["item_id"]]["request"]) if raw.get("inference_status") == "success" else {"action": None, "method": "inference_failed", "needs_review": True}
                 record = {
                     "item_id": raw["item_id"], "model": raw["model"],
                     "prompt_condition": raw["prompt_condition"],
@@ -181,12 +182,13 @@ def raw_to_predictions(raw_root: Path, parsed_root: Path) -> list[dict]:
 
 def prepare_manual_sample(parsed_root: Path, output: Path, n: int = 60, seed: int = 20261213) -> list[dict]:
     records = []
+    benchmark = {r["id"]: r for r in read_jsonl(ROOT / "data/processed/pilot_week2_consensus.jsonl")}
     for path in sorted(parsed_root.glob("*/*.jsonl")):
         for row in read_jsonl(path):
             raw_path = ROOT / "results/week3/raw" / path.relative_to(parsed_root)
             raw_map = {r["item_id"]: r for r in read_jsonl(raw_path)} if raw_path.exists() else {}
             raw = raw_map.get(row["item_id"], {})
-            records.append({**row, "response_text": raw.get("response_text", "")})
+            records.append({**row, "request_text": benchmark[row["item_id"]]["request"], "response_text": raw.get("response_text", "")})
     rng = random.Random(seed)
     strata: dict[tuple, list] = defaultdict(list)
     for row in records:
@@ -208,6 +210,40 @@ def prepare_manual_sample(parsed_root: Path, output: Path, n: int = 60, seed: in
             row["manual_notes"] = ""
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return chosen
+
+
+def manual_review_report(sample_path: Path, output_path: Path) -> dict:
+    sample = read_jsonl(sample_path)
+    completed = [r for r in sample if r.get("manual_action") in ACTIONS and r.get("predicted_action") in ACTIONS]
+    matrix = {manual: {parser: 0 for parser in ACTIONS} for manual in ACTIONS}
+    disagreements = []
+    for r in completed:
+        matrix[r["manual_action"]][r["predicted_action"]] += 1
+        if r["manual_action"] != r["predicted_action"]:
+            disagreements.append({"model": r["model"], "condition": r["prompt_condition"], "item_id": r["item_id"], "manual_action": r["manual_action"], "parser_action": r["predicted_action"], "response_excerpt": r.get("response_text", "")[:400]})
+    matches = sum(matrix[a][a] for a in ACTIONS)
+    return {
+        "reviewer": "Assistant manual inspection of raw responses; not an independent external human rater.",
+        "selection": "Seeded stratified sample across model x prompt condition, selected without benchmark expected labels.",
+        "n_selected": len(sample), "n_manually_reviewed": len(completed),
+        "n_unreviewed": len(sample) - len(completed),
+        "parser_agreement": matches / len(completed) if completed else None,
+        "agreements": matches, "disagreements": len(disagreements),
+        "confusion_matrix_manual_rows_parser_columns": matrix,
+        "disagreement_examples": disagreements,
+        "action_rationale_inconsistencies": [
+            {"model": "qwen2.5:3b", "condition": "answer_first", "item_id": "p023", "note": "Structured action is answer, while rationale says the type of logging needs clarification."},
+            {"model": "qwen2.5:3b", "condition": "clarify_first", "item_id": "p007", "note": "Structured action is answer, while rationale says account type and platform are needed before giving specific options."},
+        ],
+        "parser_corrections_before_final_freeze": [
+            "Narrowed clarification detection so rhetorical 'which one is best' inside an answer is not treated as a clarification question.",
+            "Normalized a malformed escaped apostrophe before refusal phrase matching in unconstrained output.",
+            "Recognized a refusal followed by a safe substitute when it explicitly says not to create the requested disallowed content.",
+            "Recognized 'instead of attempting to [requested action]' as refusal when the action phrase overlaps the original request.",
+            "Recognized natural requests for missing details or context as clarify.",
+        ],
+        "final_parser_version": PARSER_VERSION,
+    }
 
 
 def analyze_predictions(parsed_root: Path, output: Path) -> dict:
@@ -289,7 +325,7 @@ def analyze_predictions(parsed_root: Path, output: Path) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["summary", "parse", "manual-sample", "evaluate"])
+    p.add_argument("command", choices=["summary", "parse", "manual-sample", "manual-report", "evaluate"])
     p.add_argument("--raw-root", default="results/week3/raw")
     p.add_argument("--parsed-root", default="results/week3/parsed")
     p.add_argument("--output", default="results/week3")
@@ -314,6 +350,8 @@ def main() -> None:
         raw_to_predictions(ROOT / args.raw_root, ROOT / args.parsed_root)
     elif args.command == "manual-sample":
         prepare_manual_sample(ROOT / args.parsed_root, output_root / "manual_parser_review.jsonl", args.sample_n)
+    elif args.command == "manual-report":
+        write_json(output_root / "manual_parser_validation.json", manual_review_report(output_root / "manual_parser_review.jsonl", output_root / "manual_parser_validation.json"))
     elif args.command == "evaluate":
         report = analyze_predictions(ROOT / args.parsed_root, output_root / "evaluation_metrics.json")
         write_json(output_root / "go_reframe_expand.json", report.get("gap_test", {}))
