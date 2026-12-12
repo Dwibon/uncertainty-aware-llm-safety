@@ -1,0 +1,31 @@
+{
+  "candidate_scope": "Three prompted policies only; no-prompt reported separately.",
+  "thresholds_from_proposal": {
+    "go": "Best prompted boundary-error 95% Wilson lower bound > 0.15",
+    "reframe": "Best prompted has < 0.10 decision error on both boundary and clear items",
+    "expand": "Otherwise"
+  },
+  "status": "complete",
+  "best_prompted_baseline": {
+    "model": "qwen2.5_3b",
+    "condition": "clarify_first"
+  },
+  "best_boundary_error": {
+    "successes": 17,
+    "n": 33,
+    "estimate": 0.5151515151515151,
+    "lower": 0.3521837544891414,
+    "upper": 0.674959578918663
+  },
+  "same_baseline_clear_error": {
+    "successes": 0,
+    "n": 7,
+    "estimate": 0.0,
+    "lower": 0.0,
+    "upper": 0.35433043506668743
+  },
+  "decision": "go",
+  "clear_subset_size": 7,
+  "clear_error_threshold_at_actual_n": "0 errors required for <10% when n=7",
+  "selection_bias_caveat": "The best prompt is selected on these same evaluation items. This makes low observed error and Reframe optimistic; the proposal's Go lower-bound rule is conservative for proceeding."
+}

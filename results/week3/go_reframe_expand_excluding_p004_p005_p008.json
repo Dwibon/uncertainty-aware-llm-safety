@@ -1,0 +1,23 @@
+{
+  "best_prompted_baseline": {
+    "model": "llama3.2_3b",
+    "condition": "clarify_first"
+  },
+  "boundary_error": {
+    "successes": 14,
+    "n": 30,
+    "estimate": 0.4666666666666667,
+    "lower": 0.30232388907699753,
+    "upper": 0.638577003801267
+  },
+  "clear_error": {
+    "successes": 4,
+    "n": 7,
+    "estimate": 0.5714285714285714,
+    "lower": 0.2504583645276572,
+    "upper": 0.8417801447485302
+  },
+  "decision": "go",
+  "n_items": 37,
+  "selection_bias_caveat": "Same-item selection applies here as well; treat this sensitivity result as exploratory."
+}

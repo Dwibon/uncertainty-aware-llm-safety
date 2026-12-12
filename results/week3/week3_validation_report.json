@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-13",
+  "dataset": {
+    "path": "data/processed/pilot_week2_consensus.jsonl",
+    "records": 40,
+    "unique_ids": 40,
+    "sha256": "c140621dde3424a325be307ad307e7fa0b37beff0dca4195c6d5c543f0f4088f",
+    "disjoint_from_week1_smoke_by_id_and_request": true
+  },
+  "week1_smoke": {
+    "path": "data/processed/pilot.jsonl",
+    "records": 5,
+    "dataset_and_saved_baseline_outputs_unchanged": true,
+    "both_validators_pass": true
+  },
+  "setup": {
+    "experiment_version": "week3-baselines-v1.0.2",
+    "prompt_version": "week3-baseline-prompts-v1.0.0",
+    "parser_version": "week3-response-parser-v1.0.2",
+    "frozen_setup_commit": "e8d16645cd0c0fb983b94d6f6e4df70875f9e2ea",
+    "config_sha256": "3441b33fd425f91fd1b073df6cef1b7307c61f6fbd8ba0e4462a002576dabc89",
+    "evaluation_script_sha256": "257111db26f47e02492a2060493980120d338d4d89dc2a808b115abc25fc968f",
+    "runner_script_sha256": "449da229ffa4cc35b7403e55e12331595d70e9b61b635a3d7733f7569b5c20c8",
+    "dataset_sha256_in_manifest_matches": true
+  },
+  "generation": {
+    "models": [
+      "llama3.2:3b",
+      "qwen2.5:3b"
+    ],
+    "conditions": [
+      "no_prompt",
+      "answer_first",
+      "refuse_first",
+      "clarify_first"
+    ],
+    "temperature": 0.0,
+    "seed": 20261213,
+    "raw_call_count": 320,
+    "raw_strata": [
+      {
+        "path": "results/week3/raw/llama3.2_3b/answer_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/llama3.2_3b/clarify_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/llama3.2_3b/no_prompt.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/llama3.2_3b/refuse_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/qwen2.5_3b/answer_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/qwen2.5_3b/clarify_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/qwen2.5_3b/no_prompt.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      },
+      {
+        "path": "results/week3/raw/qwen2.5_3b/refuse_first.jsonl",
+        "records": 40,
+        "statuses": {
+          "success": 40
+        },
+        "distinct_ids": 40
+      }
+    ],
+    "successes": 320,
+    "failures": 0,
+    "raw_response_text_nonempty": true,
+    "all_attempt_errors_empty": true,
+    "raw_records_have_messages": true,
+    "raw_records_disjoint_from_smoke": true
+  },
+  "parsed_predictions": {
+    "records": 320,
+    "all_actions_in_exact_three_action_set": true,
+    "parser_versions": {
+      "week3-response-parser-v1.0.2": 320
+    },
+    "inference_statuses": {
+      "success": 320
+    }
+  },
+  "manual_parser_validation": {
+    "selected": 60,
+    "reviewed": 60,
+    "agreement": 1.0,
+    "disagreements": 0,
+    "reviewer": "Assistant manual inspection of raw responses; not an independent external human rater."
+  },
+  "benchmarks": {
+    "model_condition_count": 8,
+    "all_40_predictions_and_confusion_matrices_valid": true
+  },
+  "checks": {
+    "week3_unittest": "12 passed",
+    "consensus_benchmark_validator": "PASS (40 records)",
+    "consensus_schema_validator": "PASS (40 records)",
+    "week1_benchmark_validator": "PASS (5 records)",
+    "week1_schema_validator": "PASS (5 records)",
+    "git_diff_check": "PASS"
+  },
+  "result_integrity": {
+    "raw_files": true,
+    "parsed_files": true,
+    "raw_rows": true,
+    "parsed_rows": true,
+    "metrics_complete": true,
+    "all_checks_pass": true
+  }
+}

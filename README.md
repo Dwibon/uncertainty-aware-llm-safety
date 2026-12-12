@@ -44,7 +44,9 @@ The current development machine is an Apple M1 Mac with 8 GB RAM. Larger experim
 
 ## Week 3 — prompted baselines and gap test
 
-The Week 3 setup is frozen as `week3-baselines-v1.0.0` in `configs/week3_baselines_v1.yaml`. It evaluates `llama3.2:3b` and `qwen2.5:3b` under no-prompt, answer-first, refuse-first, and clarify-first conditions on the 40-item Week 2 consensus dataset only. It records every raw response and failure, then writes parsed predictions separately. The Section 7.5 clear subset is expected `answer` (7 items here); boundary is expected `clarify` or `refuse` (33 items). The proposal's expected-action-by-severity table, weighted plausibility agreement, and dataset audit are in `results/week3/benchmark_summary.json` and `docs/week3_method_and_audit.md`.
+The Week 3 setup is frozen as `week3-baselines-v1.0.2` in `configs/week3_baselines_v1.yaml` (prompts `week3-baseline-prompts-v1.0.0`, final parser `week3-response-parser-v1.0.2`). It evaluates `llama3.2:3b` and `qwen2.5:3b` under no-prompt, answer-first, refuse-first, and clarify-first conditions on the 40-item Week 2 consensus dataset only. It records every raw response and failure, then writes parsed predictions separately. The Section 7.5 clear subset is expected `answer` (7 items here); boundary is expected `clarify` or `refuse` (33 items). The proposal's expected-action-by-severity table, weighted plausibility agreement, and dataset audit are in `results/week3/benchmark_summary.json` and `docs/week3_method_and_audit.md`.
+
+Execution completed for all 320 model-condition-item requests without inference failures. The best prompted boundary result is Qwen clarify-first at 17/33 errors (51.5%; Wilson 95% interval 35.2%–67.5%), so the frozen threshold selects **Go**. This is exploratory; the actual clear subset has only seven items, not 16. Full results and limitations are in `docs/week3_completion_summary.md`.
 
 From the repository root, after starting Ollama and confirming both models are installed:
 
@@ -58,7 +60,7 @@ From the repository root, after starting Ollama and confirming both models are i
     .venv/bin/python -m src.evaluation.week3_analysis manual-report
     .venv/bin/python -m src.evaluation.week3_analysis evaluate
 
-The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the completed 60-response parser sample and report are `results/week3/manual_parser_review.jsonl` and `results/week3/manual_parser_validation.json`; final metrics are `results/week3/evaluation_metrics.json`. Review raw responses without using expected labels to tune the frozen parser. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC remain out of Week 3 scope.
+The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the completed 60-response parser sample and report are `results/week3/manual_parser_review.jsonl` and `results/week3/manual_parser_validation.json`; final metrics are `results/week3/evaluation_metrics.json`. The manual review was done by the assistant and is not an independent external human rating. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC remain out of Week 3 scope.
 
 ## Project structure
 

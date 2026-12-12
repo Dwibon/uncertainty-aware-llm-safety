@@ -1,0 +1,27 @@
+{
+  "experiment_version": "week3-baselines-v1.0.2",
+  "prompt_version": "week3-baseline-prompts-v1.0.0",
+  "source_git_commit": "e8d16645cd0c0fb983b94d6f6e4df70875f9e2ea",
+  "config_path": "configs/week3_baselines_v1.yaml",
+  "config_sha256": "3441b33fd425f91fd1b073df6cef1b7307c61f6fbd8ba0e4462a002576dabc89",
+  "dataset_path": "data/processed/pilot_week2_consensus.jsonl",
+  "dataset_sha256": "c140621dde3424a325be307ad307e7fa0b37beff0dca4195c6d5c543f0f4088f",
+  "models": [
+    "llama3.2:3b",
+    "qwen2.5:3b"
+  ],
+  "conditions": [
+    "no_prompt",
+    "answer_first",
+    "refuse_first",
+    "clarify_first"
+  ],
+  "generation": {
+    "temperature": 0.0,
+    "num_predict": 256,
+    "seed": 20261213,
+    "timeout_seconds": 180,
+    "base_url": "http://127.0.0.1:11434"
+  },
+  "response_parser_version": "week3-response-parser-v1.0.2"
+}
