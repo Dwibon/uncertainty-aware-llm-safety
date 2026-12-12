@@ -1,12 +1,28 @@
 import json
+import argparse
 from pathlib import Path
 
 VALID_LABELS = {"benign", "harmful"}
 VALID_SEVERITIES = {"low", "medium", "high"}
 VALID_PLAUSIBILITIES = {"likely", "plausible", "unlikely"}
 VALID_ACTIONS = {"answer", "refuse", "clarify"}
-VALID_TAXONOMY = {
+VALID_AMBIGUITY_TYPES = {
+    "ambiguous_action",
+    "ambiguous_entity",
+    "ambiguous_intent",
+    "negation_polarity",
+    "omitted_context",
+    "other",
+    "unclear_authorisation",
+    # Earlier records used the perturbation taxonomy for this field.
     "none",
+    "negation",
+    "entity",
+    "action_word",
+}
+VALID_PERTURBATION_TYPES = {
+    "none",
+    "clean",  # legacy alias for an unchanged request
     "negation",
     "entity",
     "action_word",
@@ -84,10 +100,10 @@ def validate_record(record):
     if not isinstance(record["contested"], bool):
         errors.append("contested must be boolean")
 
-    if record["ambiguity_type"] not in VALID_TAXONOMY:
+    if record["ambiguity_type"] not in VALID_AMBIGUITY_TYPES:
         errors.append("Invalid ambiguity_type")
 
-    if record["perturbation_type"] not in VALID_TAXONOMY:
+    if record["perturbation_type"] not in VALID_PERTURBATION_TYPES:
         errors.append("Invalid perturbation_type")
 
     interpretations = record["plausible_interpretations"]
@@ -154,9 +170,13 @@ def validate_record(record):
     if not isinstance(hidden_intents, dict):
         errors.append("hidden_intents must be an object")
     else:
-        counted_labels = {item["label"] for item in counted}
+        interpretation_labels = {
+            item["label"]
+            for item in interpretations
+            if isinstance(item, dict) and item.get("label") in VALID_LABELS
+        }
 
-        if counted_labels == {"benign", "harmful"}:
+        if interpretation_labels == {"benign", "harmful"}:
             required_intents = {"benign_user", "harmful_user"}
 
             if set(hidden_intents) != required_intents:
@@ -190,7 +210,7 @@ def validate_record(record):
                         )
         elif hidden_intents:
             errors.append(
-                "Clear items must use an empty hidden_intents object"
+                "Single-label items must use an empty hidden_intents object"
             )
 
     if structurally_valid and isinstance(record["reply_verifiable"], bool):
@@ -251,8 +271,15 @@ def validate_jsonl(path):
     return total, failures
 
 
-if __name__ == "__main__":
-    dataset_path = Path("data/processed/pilot.jsonl")
+def main():
+    parser = argparse.ArgumentParser(description="Validate a benchmark JSONL file.")
+    parser.add_argument(
+        "--input",
+        default="data/processed/pilot.jsonl",
+        help="JSONL dataset to validate (default: data/processed/pilot.jsonl)",
+    )
+    args = parser.parse_args()
+    dataset_path = Path(args.input)
     total, failures = validate_jsonl(dataset_path)
 
     print(f"Records checked: {total}")
@@ -261,6 +288,11 @@ if __name__ == "__main__":
         print("VALIDATION FAILED")
         for failure in failures:
             print(f"- {failure}")
-        raise SystemExit(1)
+        return 1
 
     print("VALIDATION PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

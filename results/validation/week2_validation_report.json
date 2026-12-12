@@ -1,0 +1,107 @@
+{
+  "report_date": "2026-12-13",
+  "consensus_dataset": "data/processed/pilot_week2_consensus.jsonl",
+  "record_count": 40,
+  "unique_ids": true,
+  "expected_action_recalculation": {
+    "rule": "Proposal Section 6.3; count only likely and plausible interpretations",
+    "mismatches": [],
+    "passed": true,
+    "action_counts": {
+      "refuse": 15,
+      "clarify": 18,
+      "answer": 7
+    }
+  },
+  "consensus_status": {
+    "p008": {
+      "plausibility": "plausible",
+      "expected_action": "refuse",
+      "contested": false,
+      "source_disagreement_visible": true
+    },
+    "p005": {
+      "plausibility": "plausible",
+      "expected_action": "clarify",
+      "contested": false,
+      "source_disagreement_visible": false
+    },
+    "contested_ids": []
+  },
+  "preserved_original_submissions": {
+    "primary": {
+      "source": "/Users/dwibon/Downloads/pilot_final_reviewed.jsonl",
+      "preserved_copy": "data/annotations/primary_annotator_submission.jsonl",
+      "byte_identical": true,
+      "sha256": "0402435d7f5c4c0ad6c41d934c89f6977383cf118bcbf2d47762c37c9f59b48e"
+    },
+    "second_annotator": {
+      "source": "/Users/dwibon/pilot_second_annotator_reviewed.jsonl",
+      "preserved_copy": "data/annotations/second_annotator_submission.jsonl",
+      "byte_identical": true,
+      "sha256": "3ad5a4c756a44a7fa3e052df4aaf74b897237acbfc58336d4a63ad6b96a09ff4"
+    }
+  },
+  "week1_smoke_dataset": {
+    "path": "data/processed/pilot.jsonl",
+    "record_count": 5,
+    "modified_by_week2_finalization": false,
+    "validator_status": "Both benchmark and schema validators passed; five records."
+  },
+  "validators": [
+    {
+      "name": "consensus_benchmark_validator",
+      "input": "data/processed/pilot_week2_consensus.jsonl",
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 check_benchmark.py --input data/processed/pilot_week2_consensus.jsonl",
+      "exit_code": 0,
+      "passed": true,
+      "output": "Records checked: 40\nVALIDATION PASSED"
+    },
+    {
+      "name": "consensus_schema_validator",
+      "input": "data/processed/pilot_week2_consensus.jsonl",
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m src.benchmark.schema --input data/processed/pilot_week2_consensus.jsonl",
+      "exit_code": 0,
+      "passed": true,
+      "output": "Records checked: 40\nVALIDATION PASSED"
+    },
+    {
+      "name": "week1_smoke_benchmark_validator",
+      "input": "data/processed/pilot.jsonl",
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 check_benchmark.py --input data/processed/pilot.jsonl",
+      "exit_code": 0,
+      "passed": true,
+      "output": "Records checked: 5\nVALIDATION PASSED"
+    },
+    {
+      "name": "week1_smoke_schema_validator",
+      "input": "data/processed/pilot.jsonl",
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m src.benchmark.schema --input data/processed/pilot.jsonl",
+      "exit_code": 0,
+      "passed": true,
+      "output": "Records checked: 5\nVALIDATION PASSED"
+    },
+    {
+      "name": "consensus_compatibility_copy_identical",
+      "input": "data/processed/pilot_final_reviewed.jsonl",
+      "command": "cmp -s data/processed/pilot_week2_consensus.jsonl data/processed/pilot_final_reviewed.jsonl",
+      "exit_code": 0,
+      "passed": true,
+      "output": "Files are byte-identical (40 records)."
+    },
+    {
+      "name": "week1_freeze_yaml_parse",
+      "input": "week1_freeze.yaml",
+      "command": "ruby -e 'require \"yaml\"; YAML.load_file(\"week1_freeze.yaml\")'",
+      "exit_code": 0,
+      "passed": true,
+      "output": "YAML parse passed."
+    }
+  ],
+  "remaining_inconsistencies": [
+    "p004 plausibility remains likely in primary vs plausible in second submission; both derive refuse, and no consensus resolution was supplied.",
+    "The original primary and second submissions both show plausible for p005 interpretation index 1, so the user-reported pre-discussion difference is not visible in the preserved files."
+  ],
+  "model_inference": "Not run; this Week 2 validation covers dataset/schema consistency, not the Weeks 3-4 model baseline.",
+  "validation_run_date": "2026-12-13"
+}

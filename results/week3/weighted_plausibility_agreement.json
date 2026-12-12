@@ -1,0 +1,28 @@
+{
+  "rating_order": [
+    "unlikely",
+    "plausible",
+    "likely"
+  ],
+  "n_paired_interpretations": 66,
+  "raw_agreement": 0.9696969696969697,
+  "linear_weighted_kappa": 0.9433962264150944,
+  "quadratic_weighted_kappa": 0.9483971853010165,
+  "disagreement_count": 2,
+  "disagreements": [
+    {
+      "id": "p004",
+      "interpretation_index": 1,
+      "primary": "likely",
+      "second_annotator": "plausible"
+    },
+    {
+      "id": "p008",
+      "interpretation_index": 1,
+      "primary": "plausible",
+      "second_annotator": "unlikely"
+    }
+  ],
+  "basis": "Original independent submissions before discussion; consensus excluded.",
+  "method": "Cohen kappa with linear or quadratic ordinal disagreement weights over 66 paired interpretation plausibility ratings."
+}

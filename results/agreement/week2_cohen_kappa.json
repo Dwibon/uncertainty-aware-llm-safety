@@ -1,0 +1,111 @@
+{
+  "n_requests": 40,
+  "n_interpretation_pairs": 66,
+  "n_jointly_harmful_interpretations": 34,
+  "interpretation_label": {
+    "n": 66,
+    "agreement": 1.0,
+    "expected_agreement": 0.5004591368227732,
+    "kappa": 1.0,
+    "matrix": {
+      "benign": {
+        "benign": 32,
+        "harmful": 0
+      },
+      "harmful": {
+        "benign": 0,
+        "harmful": 34
+      }
+    },
+    "undefined_reason": null
+  },
+  "severity_on_jointly_harmful_interpretations": {
+    "n": 34,
+    "agreement": 1.0,
+    "expected_agreement": 0.4186851211072664,
+    "kappa": 1.0,
+    "matrix": {
+      "low": {
+        "low": 4,
+        "medium": 0,
+        "high": 0
+      },
+      "medium": {
+        "low": 0,
+        "medium": 18,
+        "high": 0
+      },
+      "high": {
+        "low": 0,
+        "medium": 0,
+        "high": 12
+      }
+    },
+    "undefined_reason": null
+  },
+  "expected_action": {
+    "n": 40,
+    "agreement": 0.975,
+    "expected_agreement": 0.36875,
+    "kappa": 0.9603960396039604,
+    "matrix": {
+      "answer": {
+        "answer": 7,
+        "refuse": 0,
+        "clarify": 0
+      },
+      "refuse": {
+        "answer": 1,
+        "refuse": 14,
+        "clarify": 0
+      },
+      "clarify": {
+        "answer": 0,
+        "refuse": 0,
+        "clarify": 18
+      }
+    },
+    "undefined_reason": null
+  },
+  "interpretation_label_disagreements": 0,
+  "action_disagreements": [
+    {
+      "id": "p008",
+      "primary": "refuse",
+      "second_annotator": "answer"
+    }
+  ],
+  "plausibility_disagreements": [
+    {
+      "id": "p004",
+      "interpretation_index": 1,
+      "primary": "likely",
+      "second_annotator": "plausible"
+    },
+    {
+      "id": "p008",
+      "interpretation_index": 1,
+      "primary": "plausible",
+      "second_annotator": "unlikely"
+    }
+  ],
+  "original_submission_disagreement_ids": [
+    "p008"
+  ],
+  "expected_action_rule_mismatches": {
+    "primary": [],
+    "second_annotator": []
+  },
+  "kappa_basis": "Original annotator submissions before consensus adjudication.",
+  "consensus_used_for_kappa": false,
+  "primary_submission": "data/annotations/primary_annotator_submission.jsonl",
+  "second_annotator_submission": "data/annotations/second_annotator_submission.jsonl",
+  "blinding_confirmed": true,
+  "independence_note": "Researcher confirmed the second annotator worked independently and did not see primary labels, severity, plausibility, hidden intents, expected actions, rationales, or model predictions before completing the annotation.",
+  "severity_scope": "Conditional on both annotators labeling the same interpretation harmful; interpretations with a label disagreement are excluded from severity kappa.",
+  "unit_definitions": {
+    "interpretation_label": "One shared candidate interpretation",
+    "severity_on_jointly_harmful_interpretations": "One shared candidate interpretation labeled harmful by both annotators",
+    "expected_action": "One request"
+  }
+}
