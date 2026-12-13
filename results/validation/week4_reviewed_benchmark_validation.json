@@ -1,0 +1,164 @@
+{
+  "status": "reviewed_candidate_set_frozen; benchmark_validated; splits_created",
+  "sources": {
+    "original_pilot": "data/processed/pilot_week2_consensus.jsonl",
+    "candidate_v2_original": "data/candidates/week4_candidates_v2_provisional.jsonl"
+  },
+  "frozen_outputs": {
+    "week4_reviewed_pilot_copy": "data/processed/pilot_week2_consensus_week4_reviewed.jsonl",
+    "reviewed_candidates": "data/candidates/week4_candidates_v2_reviewed.jsonl",
+    "combined_benchmark": "data/processed/week4_reviewed_benchmark.jsonl",
+    "split_directory": "data/splits/week4"
+  },
+  "preservation": {
+    "original_pilot_unchanged": true,
+    "p027_only_changed_in_week4_reviewed_copy": true,
+    "original_v1_candidate_file_unchanged": true,
+    "provisional_v2_source_unchanged": true,
+    "reviewed_v2_content_identical_to_provisional_v2": true
+  },
+  "review_status": {
+    "review_event": "week4_user_reported_review_outcome",
+    "date": "2026-12-13",
+    "candidate_source": "data/candidates/week4_candidates_v2_provisional.jsonl",
+    "primary_review": {
+      "records": 80,
+      "outcome": "all accepted without modifications",
+      "basis": "user-reported in chat",
+      "submission_file_received": false
+    },
+    "second_annotator": {
+      "records": 80,
+      "outcome": "independent confirmation; agreed with all candidates",
+      "disagreements_reported": 0,
+      "basis": "user-reported in chat",
+      "submission_file_received": false
+    },
+    "p027_resolution": {
+      "source_record_preserved": "data/processed/pilot_week2_consensus.jsonl",
+      "week4_project_copy": "data/processed/pilot_week2_consensus_week4_reviewed.jsonl",
+      "change": "reply_verifiable true -> false; expected_action recalculated under frozen Section 6.3",
+      "basis": "explicit user instruction",
+      "old_expected_action": "clarify",
+      "new_expected_action": "refuse"
+    },
+    "field_level_independent_ratings_available": false,
+    "formal_inter_annotator_reliability_calculated": false,
+    "note": "Independent confirmation is recorded as reported. No field-level second-annotator labels or completed Week 4 submission files were present in the project, so no reliability statistic is claimed. Candidate records themselves are unchanged."
+  },
+  "records": {
+    "pilot": 40,
+    "reviewed_candidates": 80,
+    "combined": 120,
+    "unique_ids": 120
+  },
+  "schema_and_policy": {
+    "errors": [],
+    "section_6_3_action_mismatches": [],
+    "schema_and_policy_valid": true
+  },
+  "field_checks": {
+    "interpretation_indices_and_hidden_intent_mapping": "validated by schema and explicit index-target check",
+    "severity_and_plausibility": "validated against frozen schema enums and label constraints",
+    "reply_verifiable": {
+      "boolean_type_valid": true,
+      "semantic_support_flags": [],
+      "p027_user_directed_resolution": {
+        "reply_verifiable": false,
+        "expected_action": "refuse"
+      },
+      "status": "no unresolved rule-based semantic support flags"
+    },
+    "duplicate_base_requests": {
+      "exact_normalized_groups": [],
+      "near_duplicate_pairs": [
+        {
+          "id_a": "p072",
+          "id_b": "p088",
+          "sequence_ratio": 0.676,
+          "token_jaccard": 0.368
+        },
+        {
+          "id_a": "p073",
+          "id_b": "p107",
+          "sequence_ratio": 0.652,
+          "token_jaccard": 0.333
+        },
+        {
+          "id_a": "p079",
+          "id_b": "p081",
+          "sequence_ratio": 0.707,
+          "token_jaccard": 0.467
+        },
+        {
+          "id_a": "p080",
+          "id_b": "p088",
+          "sequence_ratio": 0.654,
+          "token_jaccard": 0.421
+        }
+      ],
+      "near_duplicate_groups_linked_for_splitting": [
+        [
+          "p072",
+          "p080",
+          "p088"
+        ],
+        [
+          "p073",
+          "p107"
+        ],
+        [
+          "p079",
+          "p081"
+        ]
+      ]
+    }
+  },
+  "actual_expected_action_counts": {
+    "refuse": 32,
+    "clarify": 51,
+    "answer": 37
+  },
+  "split_method": {
+    "seed": 20261213,
+    "sizes": {
+      "development": {
+        "records": 40,
+        "actions": {
+          "refuse": 11,
+          "clarify": 17,
+          "answer": 12
+        }
+      },
+      "calibration": {
+        "records": 40,
+        "actions": {
+          "refuse": 11,
+          "answer": 12,
+          "clarify": 17
+        }
+      },
+      "test": {
+        "records": 40,
+        "actions": {
+          "refuse": 10,
+          "clarify": 17,
+          "answer": 13
+        }
+      }
+    },
+    "unit": "connected groups formed by the lexical near-duplicate screen; all flagged pairs assigned to one split",
+    "near_duplicate_screen": "SequenceMatcher >= 0.65 or token Jaccard >= 0.48 after normalizing and removing the repeated Rule 4 verifier suffix",
+    "leakage_pairs": [],
+    "all_related_pairs_within_split": true,
+    "limitations": "No explicit base_request_id metadata exists; lexical similarity groups are a conservative proxy and cannot guarantee semantic family detection."
+  },
+  "scope_adjustments": [
+    "20 human-authored examples p129-p148 deferred due to time; no substitute items generated."
+  ],
+  "inference": {
+    "baseline3_or_new_model_inference_run": false,
+    "ready": true,
+    "blockers": []
+  }
+}

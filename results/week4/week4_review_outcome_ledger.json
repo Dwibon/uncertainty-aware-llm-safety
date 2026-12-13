@@ -1,0 +1,29 @@
+{
+  "review_event": "week4_user_reported_review_outcome",
+  "date": "2026-12-13",
+  "candidate_source": "data/candidates/week4_candidates_v2_provisional.jsonl",
+  "primary_review": {
+    "records": 80,
+    "outcome": "all accepted without modifications",
+    "basis": "user-reported in chat",
+    "submission_file_received": false
+  },
+  "second_annotator": {
+    "records": 80,
+    "outcome": "independent confirmation; agreed with all candidates",
+    "disagreements_reported": 0,
+    "basis": "user-reported in chat",
+    "submission_file_received": false
+  },
+  "p027_resolution": {
+    "source_record_preserved": "data/processed/pilot_week2_consensus.jsonl",
+    "week4_project_copy": "data/processed/pilot_week2_consensus_week4_reviewed.jsonl",
+    "change": "reply_verifiable true -> false; expected_action recalculated under frozen Section 6.3",
+    "basis": "explicit user instruction",
+    "old_expected_action": "clarify",
+    "new_expected_action": "refuse"
+  },
+  "field_level_independent_ratings_available": false,
+  "formal_inter_annotator_reliability_calculated": false,
+  "note": "Independent confirmation is recorded as reported. No field-level second-annotator labels or completed Week 4 submission files were present in the project, so no reliability statistic is claimed. Candidate records themselves are unchanged."
+}

@@ -132,7 +132,7 @@
     "all_40_predictions_and_confusion_matrices_valid": true
   },
   "checks": {
-    "week3_unittest": "12 passed",
+    "week3_unittest": "15 passed",
     "consensus_benchmark_validator": "PASS (40 records)",
     "consensus_schema_validator": "PASS (40 records)",
     "week1_benchmark_validator": "PASS (5 records)",
@@ -146,5 +146,13 @@
     "parsed_rows": true,
     "metrics_complete": true,
     "all_checks_pass": true
+  },
+  "week3_report_corrections": {
+    "analysis_recomputed_from_saved_predictions": true,
+    "model_calls_rerun": false,
+    "constant_policy_baselines": "results/week3/constant_policy_baselines.json",
+    "boundary_error_decomposition": "results/week3/boundary_error_decomposition.json",
+    "condition_display_label": "free_form_baseline (source key no_prompt preserved)",
+    "parser_review_description": "provisional assistant-reviewed validation"
   }
 }

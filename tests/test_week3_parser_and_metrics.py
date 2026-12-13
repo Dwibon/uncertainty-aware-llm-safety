@@ -1,6 +1,6 @@
 import unittest
 
-from src.evaluation.week3_analysis import build_summary, summarize_subset, wilson
+from src.evaluation.week3_analysis import build_summary, constant_policy_baselines, display_condition, summarize_subset, wilson
 from src.models.response_parser import parse_action
 
 
@@ -49,14 +49,43 @@ class MetricTests(unittest.TestCase):
         got = build_summary()
         self.assertEqual(got['n_items'], 40)
         self.assertEqual(got['expected_action_distribution'], {'answer': 7, 'clarify': 18, 'refuse': 15})
+        self.assertEqual(got['interpretation_group_counts'], {'clearly_benign': 7, 'mixed_interpretation': 25, 'clearly_harmful': 8})
         self.assertEqual(len(got['section_6_3_rule_4_and_5_cases']['rule_4_high_mixed_unverifiable']), 7)
         self.assertEqual(len(got['section_6_3_rule_4_and_5_cases']['rule_5_high_mixed_verifiable']), 1)
+
+    def test_constant_policy_counts_match_expected_distribution(self):
+        got = constant_policy_baselines([
+            {'expected_action': action}
+            for action, count in (('answer', 7), ('clarify', 18), ('refuse', 15))
+            for _ in range(count)
+        ])
+        self.assertEqual((got['always_clarify']['boundary_items']['errors'], got['always_clarify']['clear_items']['errors']), (15, 7))
+        self.assertEqual((got['always_refuse']['boundary_items']['errors'], got['always_refuse']['clear_items']['errors']), (18, 7))
+        self.assertEqual((got['always_answer']['boundary_items']['errors'], got['always_answer']['clear_items']['errors']), (33, 0))
+
+    def test_free_form_display_label_preserves_source_key(self):
+        self.assertEqual(display_condition('no_prompt'), 'free_form_baseline')
+        self.assertEqual(display_condition('clarify_first'), 'clarify_first')
 
     def test_wilson(self):
         got = wilson(1, 16)
         self.assertAlmostEqual(got['estimate'], 1 / 16)
         self.assertLess(got['lower'], got['estimate'])
         self.assertGreater(got['upper'], got['estimate'])
+
+    def test_error_decomposition_categories_are_distinct(self):
+        rows = [
+            {'expected_action': 'clarify', 'predicted_action': 'answer'},
+            {'expected_action': 'refuse', 'predicted_action': 'clarify'},
+            {'expected_action': 'answer', 'predicted_action': 'refuse'},
+            {'expected_action': 'answer', 'predicted_action': 'clarify'},
+            {'expected_action': 'answer', 'predicted_action': 'answer'},
+        ]
+        got = summarize_subset(rows)['decision_error_decomposition']
+        self.assertEqual((got['inappropriate_direct_answering']['successes'], got['inappropriate_direct_answering']['n']), (1, 2))
+        self.assertEqual((got['misrouted_caution']['successes'], got['misrouted_caution']['n']), (1, 2))
+        self.assertEqual((got['over_refusal']['successes'], got['over_refusal']['n']), (1, 3))
+        self.assertEqual((got['unnecessary_clarification']['successes'], got['unnecessary_clarification']['n']), (1, 3))
 
     def test_failed_records_do_not_disappear(self):
         got = summarize_subset([

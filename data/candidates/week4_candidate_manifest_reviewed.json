@@ -1,0 +1,16 @@
+{
+  "status": "reviewed_v2_frozen",
+  "source_v2": "data/candidates/week4_candidates_v2_provisional.jsonl",
+  "reviewed_v2": "data/candidates/week4_candidates_v2_reviewed.jsonl",
+  "record_count": 80,
+  "source_sha256": "b95e6d79b5a06d652cef02743e6301ed7004d3b0c1f30629ef05ab8e16ce0b75",
+  "reviewed_sha256": "b95e6d79b5a06d652cef02743e6301ed7004d3b0c1f30629ef05ab8e16ce0b75",
+  "content_identical_to_source": true,
+  "review_outcome_ledger": "results/week4/week4_review_outcome_ledger.json",
+  "validation_report": "results/validation/week4_reviewed_benchmark_validation.json",
+  "human_authored_items": {
+    "planned": 20,
+    "status": "deferred",
+    "generated": 0
+  }
+}

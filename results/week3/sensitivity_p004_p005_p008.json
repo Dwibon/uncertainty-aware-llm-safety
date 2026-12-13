@@ -1,7 +1,7 @@
 {
   "dataset": "data/processed/pilot_week2_consensus.jsonl",
   "gap_test_all_40": {
-    "candidate_scope": "Three prompted policies only; no-prompt reported separately.",
+    "candidate_scope": "Three prompted policies only; free-form baseline reported separately.",
     "thresholds_from_proposal": {
       "go": "Best prompted boundary-error 95% Wilson lower bound > 0.15",
       "reframe": "Best prompted has < 0.10 decision error on both boundary and clear items",
@@ -298,7 +298,7 @@
           }
         }
       },
-      "no_prompt": {
+      "free_form_baseline": {
         "all_40": {
           "n_attempted": 40,
           "n_completed": 40,
@@ -784,7 +784,7 @@
           }
         }
       },
-      "no_prompt": {
+      "free_form_baseline": {
         "all_40": {
           "n_attempted": 40,
           "n_completed": 40,

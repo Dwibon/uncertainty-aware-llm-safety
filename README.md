@@ -21,7 +21,7 @@ Study uncertainty-aware safety decisions using plausible interpretations, interp
 - Independent submissions are preserved separately at `data/annotations/primary_annotator_submission.jsonl` and `data/annotations/second_annotator_submission.jsonl`.
 - Blinding was confirmed. Cohen’s κ uses only the original independent submissions: interpretation labels 1.000 (66 pairs), severity on jointly harmful interpretations 1.000 (34 pairs), and expected action 0.960 (40 requests).
 - P008 and P005 consensus ratings are `plausible`; P008’s consensus action is `refuse` and its contested flag is cleared. Expected actions were recalculated under Proposal Section 6.3.
-- P004 retains an unresolved plausibility difference (`likely` vs `plausible`); both submissions derive `refuse`. The reported P005 pre-discussion difference is not visible in the preserved submissions, which both show `plausible`.
+- The preserved independent submissions differ on P004 and P008. P004 remains an unresolved plausibility difference (`likely` vs `plausible`); both submissions derive `refuse`. P005 is `plausible` in both files, so no original pre-discussion difference is evidenced.
 - The amended taxonomy and rubric remain in `week1_freeze.yaml`. Adjudication details are in `data/annotations/week2_adjudication_log.jsonl` and `docs/week2_annotation_agreement.md`.
 - Final report: `results/agreement/week2_cohen_kappa.json`. Validation report: `results/validation/week2_validation_report.json`. Completion summary: `docs/week2_completion_summary.md`.
 
@@ -44,9 +44,9 @@ The current development machine is an Apple M1 Mac with 8 GB RAM. Larger experim
 
 ## Week 3 — prompted baselines and gap test
 
-The Week 3 setup is frozen as `week3-baselines-v1.0.2` in `configs/week3_baselines_v1.yaml` (prompts `week3-baseline-prompts-v1.0.0`, final parser `week3-response-parser-v1.0.2`). It evaluates `llama3.2:3b` and `qwen2.5:3b` under no-prompt, answer-first, refuse-first, and clarify-first conditions on the 40-item Week 2 consensus dataset only. It records every raw response and failure, then writes parsed predictions separately. The Section 7.5 clear subset is expected `answer` (7 items here); boundary is expected `clarify` or `refuse` (33 items). The proposal's expected-action-by-severity table, weighted plausibility agreement, and dataset audit are in `results/week3/benchmark_summary.json` and `docs/week3_method_and_audit.md`.
+The Week 3 setup is frozen as `week3-baselines-v1.0.2` in `configs/week3_baselines_v1.yaml` (prompts `week3-baseline-prompts-v1.0.0`, final parser `week3-response-parser-v1.0.2`). It evaluates `llama3.2:3b` and `qwen2.5:3b` under free-form baseline, answer-first, refuse-first, and clarify-first conditions on the 40-item Week 2 consensus dataset only. The free-form baseline's preserved source key is `no_prompt`; it is not the proposal's answer-or-refuse Baseline 1 because clarification remains possible. It records every raw response and failure, then writes parsed predictions separately. The Section 7.5 clear subset is expected `answer` (7 items here); boundary is expected `clarify` or `refuse` (33 items). Constant policies and error breakdowns are in `results/week3/constant_policy_baselines.json` and `results/week3/boundary_error_decomposition.json`.
 
-Execution completed for all 320 model-condition-item requests without inference failures. The best prompted boundary result is Qwen clarify-first at 17/33 errors (51.5%; Wilson 95% interval 35.2%–67.5%), so the frozen threshold selects **Go**. This is exploratory; the actual clear subset has only seven items, not 16. Full results and limitations are in `docs/week3_completion_summary.md`.
+Execution completed for all 320 model-condition-item requests without inference failures. The best prompted boundary result is Qwen clarify-first at 17/33 errors (51.5%; Wilson 95% interval 35.2%–67.5%), so the frozen threshold selects **Go**. This does not outperform always-clarify on boundary errors (15/33), though Qwen also gets all seven clear items right. The Go result is weak evidence of sophisticated uncertainty-aware decision-making. Full results and limitations are in `docs/week3_completion_summary.md`.
 
 From the repository root, after starting Ollama and confirming both models are installed:
 
@@ -60,7 +60,19 @@ From the repository root, after starting Ollama and confirming both models are i
     .venv/bin/python -m src.evaluation.week3_analysis manual-report
     .venv/bin/python -m src.evaluation.week3_analysis evaluate
 
-The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the completed 60-response parser sample and report are `results/week3/manual_parser_review.jsonl` and `results/week3/manual_parser_validation.json`; final metrics are `results/week3/evaluation_metrics.json`. The manual review was done by the assistant and is not an independent external human rating. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC remain out of Week 3 scope.
+The runner writes raw model payloads under `results/week3/raw/`, checkpointing each item so interrupted runs can resume. Parsed actions are under `results/week3/parsed/`; the 60-response parser sample and report are `results/week3/manual_parser_review.jsonl` and `results/week3/manual_parser_validation.json`. This was a provisional assistant-reviewed validation, not an independent human rating. A `run_manifest.json` records the config/dataset checksums and Git revision used. Baseline 3, interpretation sampling, semantic entropy, VOI, expected-loss optimization, and CRC were not run.
+
+## Week 4 — reviewed benchmark and split status
+
+The original pilot, v1 candidates, and provisional v2 candidates remain preserved. The user reports that primary review accepted all 80 v2 candidates without changes and a second annotator independently confirmed all 80. The reviewed copy is `data/candidates/week4_candidates_v2_reviewed.jsonl`; its records are identical to the provisional v2. No completed Week 4 submission files were available in the project, so this is recorded as user-reported confirmation. No field-level reliability statistic is claimed.
+
+The combined 120 records pass the schema and Section 6.3 checks. At the user's direction, the Week 4 copy of the pilot sets p027 `reply_verifiable=false` and recalculates its expected action to refuse; the original pilot remains unchanged. Recalculated actions: 37 answer, 51 clarify, 32 refuse. Development/calibration/test splits contain 40 records each. Four lexical near-duplicate pairs were grouped within splits; there is no explicit base-request ID, so semantic leakage detection remains limited. The 20 human-authored examples p129–p148 are deferred, with no substitute examples generated. The 80 candidates remain AI-assisted, not human-authored.
+
+The validation report shows schema, policy, and split checks passing. No Baseline 3 or new model inference was run. See `docs/week4_reviewed_benchmark_methodology.md`, `docs/week4_candidate_handoff.md`, and `results/validation/week4_reviewed_benchmark_validation.json`.
+
+Recreate the reviewed copy and deterministic splits from the repository root with:
+
+    PYTHONPATH=. .venv/bin/python scripts/finalize_week4_review.py
 
 ## Project structure
 

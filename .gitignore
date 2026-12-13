@@ -1,12 +1,22 @@
-.venv/
+.env
+.env.*
+!.env.example
+
+.DS_Store
 __pycache__/
 *.py[cod]
-.DS_Store
+.pytest_cache/
+.mypy_cache/
 
-*.backup
-*.claude_backup
-check_benchmark_claude_backup.py
+.venv/
+venv/
+env/
 
-requirements.backup.txt
-requirements.filtered.txt
-week1_source.zip
+.ipynb_checkpoints/
+*.log
+
+ollama_models/
+models/
+checkpoints/
+*.gguf
+*.safetensors

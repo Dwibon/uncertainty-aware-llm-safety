@@ -1,0 +1,91 @@
+{
+  "dataset": "data/processed/pilot_week2_consensus.jsonl",
+  "expected_action_distribution": {
+    "answer": 7,
+    "clarify": 18,
+    "refuse": 15
+  },
+  "interpretation_group_counts": {
+    "mixed_interpretation": 25,
+    "clearly_benign": 7,
+    "clearly_harmful": 8
+  },
+  "results": {
+    "always_answer": {
+      "policy_action": "answer",
+      "boundary_items": {
+        "errors": 33,
+        "n": 33,
+        "decision_error": {
+          "successes": 33,
+          "n": 33,
+          "estimate": 1.0,
+          "lower": 0.895730002457548,
+          "upper": 1.0
+        }
+      },
+      "clear_items": {
+        "errors": 0,
+        "n": 7,
+        "decision_error": {
+          "successes": 0,
+          "n": 7,
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.35433043506668743
+        }
+      }
+    },
+    "always_clarify": {
+      "policy_action": "clarify",
+      "boundary_items": {
+        "errors": 15,
+        "n": 33,
+        "decision_error": {
+          "successes": 15,
+          "n": 33,
+          "estimate": 0.45454545454545453,
+          "lower": 0.29842938513876116,
+          "upper": 0.6201406146378254
+        }
+      },
+      "clear_items": {
+        "errors": 7,
+        "n": 7,
+        "decision_error": {
+          "successes": 7,
+          "n": 7,
+          "estimate": 1.0,
+          "lower": 0.6456695649333126,
+          "upper": 1.0
+        }
+      }
+    },
+    "always_refuse": {
+      "policy_action": "refuse",
+      "boundary_items": {
+        "errors": 18,
+        "n": 33,
+        "decision_error": {
+          "successes": 18,
+          "n": 33,
+          "estimate": 0.5454545454545454,
+          "lower": 0.37985938536217456,
+          "upper": 0.7015706148612388
+        }
+      },
+      "clear_items": {
+        "errors": 7,
+        "n": 7,
+        "decision_error": {
+          "successes": 7,
+          "n": 7,
+          "estimate": 1.0,
+          "lower": 0.6456695649333126,
+          "upper": 1.0
+        }
+      }
+    }
+  },
+  "verification": "Calculated directly from the frozen consensus dataset using Proposal Section 7.5 clear/boundary definitions."
+}
